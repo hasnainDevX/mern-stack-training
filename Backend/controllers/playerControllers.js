@@ -26,3 +26,40 @@ export const getPlayers = async (req, res) => {
     }
 }
 
+export const getPlayerWithId = async (req, res)=>{
+    try{
+        const player = await Player.findById(req.params.playerId);
+        if (!player) {
+            return res.status(404).json({message: "Player not found"});
+        }
+        res.status(200).json(player);
+    }catch(err){
+        res.status(500).json({message: err.message});
+    }
+}
+
+export const updatePlayer = async (req, res)=> {
+    try{
+        const player = await Player.findOneAndUpdate({_id: req.params.playerId}, req.body, {new: true});
+        if (!player) {
+            return res.status(404).json({message: "Player not found"});
+        }
+        res.status(200).json(player);
+
+    }catch(err){
+        res.status(500).json({message: err.message});
+    }
+
+}
+
+export const deletePlayer = async (req, res) => {
+    try{
+        const player = await Player.findByIdAndDelete(req.params.playerId);
+        if (!player) {
+            return res.status(404).json({message: "Player not found"});
+        }
+        res.status(200).json({message: "Player deleted successfully"});
+    }catch(err){
+        res.status(500).json({message: err.message});
+    }
+}
