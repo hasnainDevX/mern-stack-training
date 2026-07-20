@@ -1,19 +1,24 @@
-import express from 'express';
-import mongoose from "mongoose"
-import bodyparser from "body-parser"
-import cors from "cors"
-import routes from "./routes/soccerRoutes.js"
+import express from "express";
+import dotenv from "dotenv";
+import mongoose from "mongoose";
+import bodyparser from "body-parser";
+import cors from "cors";
+import routes from "./routes/soccerRoutes.js";
+
+dotenv.config();
 
 const app = express();
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
 
-// mongo connection 
+// MongoDB connection
 mongoose.Promise = global.Promise;
-mongoose.connect("mongodb+srv://noblecleaningsolutionsus_db_user:EWOpvZOEiYmeKVLP@cluster0.zifdpbx.mongodb.net/soccerDB?appName=Cluster0")
+
+mongoose
+  .connect(process.env.MONGODB_URI)
   .then(() => console.log("MongoDB connected"))
   .catch((err) => console.log("MongoDB connection error:", err));
 
-// bodyparser 
+// bodyparser
 app.use(bodyparser.urlencoded({ extended: true }));
 app.use(bodyparser.json());
 
@@ -22,10 +27,10 @@ app.use(cors());
 
 routes(app);
 
-app.get('/', (req, res) => {
-    res.send('Hello World');
+app.get("/", (req, res) => {
+  res.send("Hello World");
 });
 
 app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });
